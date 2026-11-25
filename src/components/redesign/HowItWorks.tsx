@@ -84,6 +84,20 @@ export function HowItWorks() {
                 <p className="mt-2.5 text-xs sm:text-sm leading-relaxed text-foreground/65">
                   {item.desc}
                 </p>
+                {item.step === 3 && (
+                  <p className="mt-2.5 text-xs sm:text-sm leading-relaxed text-foreground/65">
+                    For more information, read this{" "}
+                    <a
+                      href="https://colab.research.google.com/drive/1LvxretES8QFY6WH5KWhu_saViBiHjwRC?usp=sharing"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-semibold text-brand-orchid hover:underline underline-offset-4 transition-colors"
+                    >
+                      guide to anonymous Instagram Story viewers
+                    </a>
+                    .
+                  </p>
+                )}
               </div>
 
               <div className="mt-6 pt-4 border-t border-border/50 flex items-center gap-1.5 text-[11px] font-semibold text-foreground/50">
