@@ -87,13 +87,20 @@ export function HowItWorks() {
                 </p>
                 {item.step === 3 && (
                   <p className="mt-2.5 text-xs sm:text-sm leading-relaxed text-foreground/65">
-                    For more information, read this{" "}
+                    To learn more about AnonLens and supported features, read the{" "}
                     <Link
                       href="/about-us/"
                       className="font-semibold text-brand-orchid hover:underline underline-offset-4 transition-colors"
                     >
-                      About AnonLens and supported features
+                      About page
                     </Link>
+                    {" "}or view the{" "}
+                    <a
+                      href="https://colab.research.google.com/drive/1LvxretES8QFY6WH5KWhu_saViBiHjwRC?usp=sharing"
+                      className="font-semibold text-brand-orchid hover:underline underline-offset-4 transition-colors"
+                    >
+                      Colab reference notebook
+                    </a>
                     .
                   </p>
                 )}
