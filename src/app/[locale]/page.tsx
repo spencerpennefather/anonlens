@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { StoryTool } from "@/components/story-tool/StoryTool";
-import { HeroPhoneMockup } from "@/components/redesign/HeroPhoneMockup";
+import { HeroIllustration } from "@/components/redesign/HeroIllustration";
 import { FeatureRail } from "@/components/redesign/FeatureRail";
 import { HowItWorks } from "@/components/redesign/HowItWorks";
 import { WhyAnonLens } from "@/components/redesign/WhyAnonLens";
@@ -98,14 +98,14 @@ export default async function HomePage({ params }: Props) {
           aria-hidden="true"
           className="pointer-events-none absolute -top-40 -end-24 h-[520px] w-[520px] rounded-full opacity-15 blur-3xl brand-gradient"
         />
-        <div className="relative mx-auto grid min-h-[calc(100svh-4rem)] max-w-7xl items-center gap-8 px-4 py-10 sm:px-6 sm:py-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12 lg:px-8">
-          <div className="mx-auto max-w-2xl text-center lg:mx-0 lg:text-start">
+        <div className="relative mx-auto grid min-h-[calc(100svh-4rem)] max-w-6xl items-center gap-6 px-4 py-10 sm:px-6 sm:py-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10 lg:px-8">
+          <div className="mx-auto max-w-xl text-center lg:mx-0 lg:text-start">
             <div className="inline-flex items-center gap-2 rounded-full border border-brand-orchid/20 bg-surface/90 px-3.5 py-1.5 text-xs font-semibold text-brand-orchid shadow-sm backdrop-blur">
               <span className="h-2 w-2 rounded-full bg-emerald-500" />
               {t("heroEyebrow")}
             </div>
 
-            <h1 className="mt-6 text-4xl font-extrabold leading-[1.08] tracking-tight text-foreground text-balance sm:text-5xl lg:text-6xl xl:text-7xl">
+            <h1 className="mt-6 text-4xl font-extrabold leading-[1.08] tracking-tight text-foreground text-balance sm:text-5xl lg:text-[3.4rem] xl:text-6xl">
               {t("h1")}
             </h1>
 
@@ -144,9 +144,9 @@ export default async function HomePage({ params }: Props) {
             </div>
           </div>
 
-          <div className="relative mx-auto flex w-full max-w-[500px] items-center justify-center py-4 lg:py-8">
+          <div className="relative mx-auto flex w-full max-w-[470px] items-center justify-center py-4 lg:py-8">
             <div aria-hidden="true" className="absolute inset-8 rounded-full bg-gradient-to-br from-brand-violet/15 via-brand-orchid/15 to-brand-ember/15 blur-3xl" />
-            <HeroPhoneMockup />
+            <HeroIllustration />
           </div>
         </div>
       </section>
