@@ -111,7 +111,7 @@ export function FeatureRail() {
   const features = [
     {
       id: "anonymous-viewer",
-      tag: "100% Anonymous",
+      tag: "Public Profiles",
       title: t("featureCard1Title"),
       desc: t("featureCard1Text"),
       icon: <IconStoryViewer className="h-10 w-10 text-brand-orchid" />,

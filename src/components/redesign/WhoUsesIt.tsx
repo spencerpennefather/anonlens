@@ -4,7 +4,7 @@ export function WhoUsesIt() {
   const personas = [
     {
       role: "Marketers & Competitor Analysts",
-      desc: "Benchmark competitor product launches, stories, and influencer promotions discreetly without alerting their social marketing teams.",
+      desc: "Review publicly available product launches, Stories, and influencer promotions while respecting public-account and content ownership boundaries.",
       icon: (
         <svg className="h-6 w-6 text-brand-violet" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
           <path strokeLinecap="round" strokeLinejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
@@ -14,7 +14,7 @@ export function WhoUsesIt() {
     },
     {
       role: "Journalists & Content Researchers",
-      desc: "Gather breaking news, statements, and visual verification from public accounts without tipping off subjects or leaving footprint trails.",
+      desc: "Review public posts, statements, and visual information from public accounts as part of research or reporting.",
       icon: (
         <svg className="h-6 w-6 text-brand-orchid" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
           <path strokeLinecap="round" strokeLinejoin="round" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" />
@@ -24,7 +24,7 @@ export function WhoUsesIt() {
     },
     {
       role: "Discreet Everyday Browsers",
-      desc: "Watch stories of friends, public figures, or favorite creators casually without logging into Instagram or triggering 'Seen' notifications.",
+      desc: "Browse available public Stories and Highlights from friends, public figures, or favorite creators without signing in.",
       icon: (
         <svg className="h-6 w-6 text-brand-ember" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
           <path strokeLinecap="round" strokeLinejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
@@ -39,13 +39,13 @@ export function WhoUsesIt() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="mx-auto max-w-2xl text-center">
           <span className="inline-block rounded-full bg-brand-violet/10 px-3.5 py-1 text-xs font-bold text-brand-violet border border-brand-violet/20">
-            Trusted By Millions
+            Practical Use Cases
           </span>
           <h2 className="mt-3 text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight">
             Who Uses AnonLens?
           </h2>
           <p className="mt-3 text-sm sm:text-base text-foreground/70">
-            Designed for anyone who values digital privacy, discretion, and effortless access to public Instagram content.
+            A practical option for people who want a simpler way to browse supported public Instagram content.
           </p>
         </div>
 
@@ -76,8 +76,8 @@ export function WhoUsesIt() {
               </div>
 
               <div className="mt-6 pt-4 border-t border-border/50 flex items-center justify-between text-[11px] font-semibold text-foreground/50">
-                <span>Verified Use Case</span>
-                <span className="text-emerald-500 font-bold">100% Anonymous ✓</span>
+                <span>Public content use</span>
+                <span className="text-emerald-500 font-bold">No Instagram login</span>
               </div>
             </div>
           ))}

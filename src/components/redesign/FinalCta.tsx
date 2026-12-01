@@ -31,7 +31,7 @@ export function FinalCta() {
           <div className="absolute -inset-3 rounded-full bg-gradient-to-tr from-brand-violet to-brand-orchid opacity-20 blur-xl" />
           <Image
             src="/mascot-pointing.png"
-            alt="AnonLens Mascot"
+            alt="AnonLens mascot pointing to the Instagram Story Viewer"
             width={1156}
             height={1367}
             className="relative w-32 sm:w-44 md:w-52 h-auto drop-shadow-md"
@@ -41,7 +41,7 @@ export function FinalCta() {
 
         <div className="text-center sm:text-start flex-1">
           <span className="inline-block rounded-full bg-brand-orchid/10 px-3 py-1 text-xs font-bold text-brand-orchid border border-brand-orchid/20">
-            Instant Anonymity
+            Public Instagram Content
           </span>
           <h2 className="mt-3 text-2xl sm:text-3xl font-extrabold tracking-tight text-foreground">
             {t("finalCtaTitle")}

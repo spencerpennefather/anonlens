@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 
 export function HowItWorks() {
   const t = useTranslations("HomePage");
@@ -26,7 +27,7 @@ export function HowItWorks() {
           <path strokeLinecap="round" strokeLinejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
         </svg>
       ),
-      tip: "Zero footprint proxy",
+      tip: "Public content search",
     },
     {
       step: 3,
@@ -87,14 +88,12 @@ export function HowItWorks() {
                 {item.step === 3 && (
                   <p className="mt-2.5 text-xs sm:text-sm leading-relaxed text-foreground/65">
                     For more information, read this{" "}
-                    <a
-                      href="https://colab.research.google.com/drive/1LvxretES8QFY6WH5KWhu_saViBiHjwRC?usp=sharing"
-                      target="_blank"
-                      rel="noopener noreferrer"
+                    <Link
+                      href="/about-us/"
                       className="font-semibold text-brand-orchid hover:underline underline-offset-4 transition-colors"
                     >
-                      guide to anonymous Instagram Story viewers
-                    </a>
+                      About AnonLens and supported features
+                    </Link>
                     .
                   </p>
                 )}

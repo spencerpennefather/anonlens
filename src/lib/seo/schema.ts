@@ -50,7 +50,7 @@ export function webApplicationSchema(): SchemaObject {
   return {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    name: `${SITE_NAME}: Anonymous Instagram Story Viewer`,
+    name: `${SITE_NAME}: Instagram Story Viewer`,
     applicationCategory: "UtilityApplication",
     operatingSystem: "All",
     browserRequirements: "Requires JavaScript. Requires HTML5.",
@@ -72,8 +72,8 @@ export function howToSchema(steps: { name: string; text: string }[]): SchemaObje
   return {
     "@context": "https://schema.org",
     "@type": "HowTo",
-    name: "How to View Instagram Stories Anonymously with AnonLens",
-    description: "Step-by-step guide to anonymously watch and download Instagram Stories without an account or notification.",
+    name: "How to Explore Public Instagram Stories with AnonLens",
+    description: "Step-by-step guide to searching for and exploring supported public Instagram Stories without an account.",
     step: steps.map((s, index) => ({
       "@type": "HowToStep",
       position: index + 1,

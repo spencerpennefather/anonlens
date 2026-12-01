@@ -27,19 +27,19 @@ export function HeroPhoneMockup() {
         className="absolute -inset-4 rounded-[48px] bg-gradient-to-tr from-brand-violet via-brand-orchid to-brand-ember opacity-25 blur-2xl -z-10 animate-pulse"
       />
 
-      {/* Floating Pill Badge 1: Ghost Mode (Top-Start) */}
+      {/* Floating Pill Badge 1: Public Profile (Top-Start) */}
       <div className="pointer-events-none absolute -top-4 -start-6 z-30 hidden sm:flex items-center gap-2 rounded-2xl bg-surface/95 border border-border/80 px-3.5 py-2 shadow-xl shadow-black/10 backdrop-blur-md">
         <span className="relative flex h-2.5 w-2.5">
           <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
           <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500" />
         </span>
-        <span className="text-xs font-bold text-foreground tracking-tight">Ghost Mode Active</span>
+        <span className="text-xs font-bold text-foreground tracking-tight">Public Profile</span>
       </div>
 
-      {/* Floating Pill Badge 2: Stealth View (Bottom-End) */}
+      {/* Floating Pill Badge 2: Public Content (Bottom-End) */}
       <div className="pointer-events-none absolute -bottom-3 -end-6 z-30 hidden sm:flex items-center gap-2 rounded-2xl bg-surface/95 border border-border/80 px-3.5 py-2 shadow-xl shadow-black/10 backdrop-blur-md">
         <span className="text-sm">🔒</span>
-        <span className="text-xs font-bold text-foreground tracking-tight">Zero Trace Viewing</span>
+        <span className="text-xs font-bold text-foreground tracking-tight">Public Content Only</span>
       </div>
 
       {/* Phone Shell */}
@@ -91,7 +91,7 @@ export function HeroPhoneMockup() {
             <p className="mt-1 text-xs text-white/70">Tap to replay public story</p>
           </div>
 
-          {/* "Seen by" Bottom Sheet */}
+          {/* Public content preview */}
           <div className="rounded-2xl border border-white/10 bg-black/60 p-3.5 backdrop-blur-md">
             <div className="flex items-center justify-between pb-2 border-b border-white/10">
               <div className="flex items-center gap-1.5 text-xs font-bold text-white/90">
@@ -99,7 +99,7 @@ export function HeroPhoneMockup() {
                   <path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                   <path strokeLinecap="round" strokeLinejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
                 </svg>
-                <span>Seen by 1,482</span>
+                <span>Public story preview</span>
               </div>
               <span className="text-[10px] text-brand-honey font-medium">Live viewers</span>
             </div>
@@ -122,13 +122,13 @@ export function HeroPhoneMockup() {
               ))}
             </div>
 
-            {/* AnonLens Stealth Protection Badge */}
+            {/* AnonLens public access badge */}
             <div className="mt-3 flex items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-brand-violet/40 to-brand-orchid/40 border border-brand-orchid/50 px-2.5 py-1.5 text-center">
               <svg className="h-3.5 w-3.5 text-brand-honey shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
               </svg>
               <span className="text-[11px] font-bold text-white tracking-wide">
-                You: 100% Invisible • Not on list
+                Public content • No Instagram login
               </span>
             </div>
           </div>

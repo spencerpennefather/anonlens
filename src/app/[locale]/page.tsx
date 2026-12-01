@@ -76,7 +76,7 @@ export default async function HomePage({ params }: Props) {
         ]}
       />
 
-      {/* ── 1. Hero (H1, Search form, Phone illustration with 'Seen by' list) ── */}
+      {/* ── 1. Hero (H1, search form, and public story preview) ── */}
       <section id="search" className="relative pt-6 pb-12 sm:pt-10 sm:pb-16 overflow-hidden">
         {/* Ambient background glows */}
         <div
@@ -101,9 +101,7 @@ export default async function HomePage({ params }: Props) {
                 {t.rich("sub1", {
                   link: (chunks) => (
                     <a
-                      href="http://instaviewstories.com/"
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      href="#features"
                       className="font-semibold text-brand-orchid hover:underline underline-offset-4 transition-colors"
                     >
                       {chunks}
@@ -130,7 +128,7 @@ export default async function HomePage({ params }: Props) {
                   <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="text-brand-orchid">
                     <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
                   </svg>
-                  100% Invisible
+                  {t("badgePublicOnly")}
                 </span>
               </div>
 
@@ -140,13 +138,46 @@ export default async function HomePage({ params }: Props) {
               </div>
             </div>
 
-            {/* Right Column: Phone Mockup with 'Seen by' List */}
+            {/* Right Column: Phone mockup with public story preview */}
             <div className="w-full lg:w-auto shrink-0 flex justify-center">
               <HeroPhoneMockup />
             </div>
           </div>
         </div>
 
+      </section>
+
+      {/* About and content guidance */}
+      <section className="py-12 sm:py-16 border-b border-border/70">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight">
+            {t("introTitle")}
+          </h2>
+          <div className="mt-5 space-y-4 text-sm sm:text-base leading-relaxed text-foreground/75">
+            <p>{t("introText1")}</p>
+            <p>{t("introText2")}</p>
+            <p>{t("introText3")}</p>
+          </div>
+
+          <div className="mt-10 grid gap-6 md:grid-cols-2">
+            <article className="rounded-3xl border border-border/80 bg-surface p-6">
+              <h3 className="text-lg font-bold">{t("publicVsPrivateTitle")}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-foreground/70">{t("publicVsPrivateText")}</p>
+            </article>
+            <article className="rounded-3xl border border-border/80 bg-surface p-6">
+              <h3 className="text-lg font-bold">{t("storyExplanationTitle")}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-foreground/70">{t("storyExplanationText")}</p>
+            </article>
+            <article className="rounded-3xl border border-border/80 bg-surface p-6">
+              <h3 className="text-lg font-bold">{t("highlightExplanationTitle")}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-foreground/70">{t("highlightExplanationText")}</p>
+            </article>
+            <article className="rounded-3xl border border-border/80 bg-surface p-6">
+              <h3 className="text-lg font-bold">{t("reelsPostsTitle")}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-foreground/70">{t("reelsPostsText")}</p>
+            </article>
+          </div>
+        </div>
       </section>
 
       {/* ── 2. Features as a horizontal rail of six story-frames ── */}
@@ -160,6 +191,37 @@ export default async function HomePage({ params }: Props) {
 
       {/* ── 5. Who uses it ── */}
       <WhoUsesIt />
+
+      <section id="troubleshooting" className="py-12 sm:py-16 border-y border-border/70">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6">
+          <div className="text-center">
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight">
+              {t("troubleshootingTitle")}
+            </h2>
+            <p className="mt-3 text-sm sm:text-base leading-relaxed text-foreground/70">
+              {t("troubleshootingIntro")}
+            </p>
+          </div>
+
+          <div className="mt-8 space-y-4">
+            {[
+              ["troubleshootingProfileTitle", "troubleshootingProfileText"],
+              ["troubleshootingStoriesTitle", "troubleshootingStoriesText"],
+              ["troubleshootingHighlightsTitle", "troubleshootingHighlightsText"],
+              ["troubleshootingLinkTitle", "troubleshootingLinkText"],
+              ["troubleshootingPostTitle", "troubleshootingPostText"],
+              ["troubleshootingDownloadTitle", "troubleshootingDownloadText"],
+              ["troubleshootingMediaTitle", "troubleshootingMediaText"],
+              ["troubleshootingBrowserTitle", "troubleshootingBrowserText"],
+            ].map(([titleKey, textKey]) => (
+              <article key={titleKey} className="rounded-2xl border border-border/80 bg-surface p-5">
+                <h3 className="text-base font-bold">{t(titleKey as "troubleshootingProfileTitle")}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-foreground/70">{t(textKey as "troubleshootingProfileText")}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* ── 6. Privacy & Safety ── */}
       <PrivacySection />

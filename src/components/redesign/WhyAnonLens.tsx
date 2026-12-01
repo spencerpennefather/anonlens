@@ -70,40 +70,40 @@ export function WhyAnonLens() {
 
   const comparisonRows = [
     {
-      feature: "100% Anonymous (No 'Seen' list)",
-      anonlens: true,
-      official: false,
-      others: "partial",
+      feature: "Public Story and Profile Browsing",
+      anonlens: "Supported",
+      official: "Native app",
+      others: "Varies",
     },
     {
       feature: "No Instagram Account Required",
-      anonlens: true,
-      official: false,
-      others: "partial",
+      anonlens: "Yes",
+      official: "No",
+      others: "Varies",
     },
     {
-      feature: "Direct One-Click HD Downloads",
-      anonlens: true,
-      official: false,
-      others: false,
+      feature: "Supported Public Media Downloads",
+      anonlens: "When available",
+      official: "Limited",
+      others: "Varies",
     },
     {
-      feature: "Zero Passwords or Credentials",
-      anonlens: true,
-      official: false,
-      others: false,
+      feature: "Instagram Password Required",
+      anonlens: "No",
+      official: "Yes",
+      others: "Varies",
     },
     {
-      feature: "No Account Suspension Risk",
-      anonlens: true,
-      official: false,
-      others: false,
+      feature: "Private or Restricted Content",
+      anonlens: "Not supported",
+      official: "Only authorized access",
+      others: "Should not be supported",
     },
     {
-      feature: "Fast Cloud Proxy Architecture",
-      anonlens: true,
-      official: false,
-      others: false,
+      feature: "Mobile Browser Access",
+      anonlens: "Supported",
+      official: "App and browser",
+      others: "Varies",
     },
   ];
 
@@ -162,7 +162,7 @@ export function WhyAnonLens() {
               How AnonLens Compares
             </h3>
             <p className="mt-1.5 text-xs sm:text-sm text-foreground/65">
-              Clear breakdown of anonymity, security, and download capabilities
+              A clear comparison of account access and supported public content features
             </p>
           </div>
 
@@ -185,25 +185,15 @@ export function WhyAnonLens() {
                       {row.feature}
                     </td>
                     <td className="py-3.5 px-6 text-center bg-brand-orchid/5 border-x border-brand-orchid/20">
-                      <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-bold text-sm">
-                        ✓
+                      <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400">
+                        {row.anonlens}
                       </span>
                     </td>
                     <td className="py-3.5 px-6 text-center">
-                      <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-red-500/10 text-red-500 font-bold text-sm">
-                        ✕
-                      </span>
+                      <span className="text-xs text-foreground/70">{row.official}</span>
                     </td>
                     <td className="py-3.5 px-6 text-center">
-                      {row.others === "partial" ? (
-                        <span className="inline-flex items-center rounded-full bg-amber-500/10 px-2 py-0.5 text-[11px] font-bold text-amber-600 dark:text-amber-400">
-                          Partial
-                        </span>
-                      ) : (
-                        <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-red-500/10 text-red-500 font-bold text-sm">
-                          ✕
-                        </span>
-                      )}
+                      <span className="text-xs text-foreground/70">{row.others}</span>
                     </td>
                   </tr>
                 ))}

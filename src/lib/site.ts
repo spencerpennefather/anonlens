@@ -10,10 +10,10 @@ export const SITE_URL = (
 ).replace(/\/$/, "");
 
 export const SITE_DESCRIPTION =
-  "View publicly available Instagram Stories anonymously. Enter a public Instagram username: no login, no password, no account required.";
+  "Explore publicly available Instagram Stories, profiles, Highlights, posts, photos, videos, and Reels. No Instagram login or password required.";
 
 export const SITE_SHORT_DESCRIPTION =
-  "Anonymous Instagram Story viewer. No login required.";
+  "Instagram Story viewer for public content. No login required.";
 
 export const TWITTER_HANDLE = BRAND.twitterHandle;
 
