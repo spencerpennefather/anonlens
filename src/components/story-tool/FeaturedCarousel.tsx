@@ -3,11 +3,11 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import type { FeaturedProfile } from "@/lib/story/featured-profiles";
-import { SEARCH_USERNAME_EVENT } from "./StoryTool";
+import { OPEN_EXTERNAL_VIEWER_EVENT } from "./StoryTool";
 
-function triggerSearch(username: string) {
+function openExternalViewer(username: string) {
   document.getElementById("search")?.scrollIntoView({ behavior: "smooth", block: "start" });
-  window.dispatchEvent(new CustomEvent(SEARCH_USERNAME_EVENT, { detail: username }));
+  window.dispatchEvent(new CustomEvent(OPEN_EXTERNAL_VIEWER_EVENT, { detail: username }));
 }
 
 /**
@@ -53,7 +53,7 @@ export function FeaturedCarousel() {
           return (
             <button
               key={`${item.meta.username}-${i}`}
-              onClick={() => triggerSearch(item.meta.username)}
+              onClick={() => openExternalViewer(item.meta.username)}
               aria-label={`View ${item.meta.displayName}'s public profile`}
               className="group flex w-36 shrink-0 flex-col items-center gap-2.5 text-center"
             >

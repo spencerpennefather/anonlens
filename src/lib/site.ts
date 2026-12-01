@@ -17,6 +17,14 @@ export const SITE_SHORT_DESCRIPTION =
 
 export const EXTERNAL_STORY_VIEWER_URL = "https://instaviewstories.com/";
 
+export function getExternalStoryViewerUrl(username?: string): string {
+  if (!username) return EXTERNAL_STORY_VIEWER_URL;
+
+  const url = new URL(EXTERNAL_STORY_VIEWER_URL);
+  url.searchParams.set("u", username);
+  return url.toString();
+}
+
 export const TWITTER_HANDLE = BRAND.twitterHandle;
 
 export const CONTACT_EMAIL = BRAND.email;

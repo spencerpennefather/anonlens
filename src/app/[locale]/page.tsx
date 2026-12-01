@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { StoryTool } from "@/components/story-tool/StoryTool";
+import { UserProfilesSection } from "@/components/story-tool/UserProfilesSection";
 import { HeroIllustration } from "@/components/redesign/HeroIllustration";
 import { FeatureRail } from "@/components/redesign/FeatureRail";
 import { HowItWorks } from "@/components/redesign/HowItWorks";
@@ -168,6 +169,8 @@ export default async function HomePage({ params }: Props) {
           </div>
         </div>
       </section>
+
+      <UserProfilesSection />
 
       {/* About and content guidance */}
       <section className="py-12 sm:py-16 border-b border-border/70">
