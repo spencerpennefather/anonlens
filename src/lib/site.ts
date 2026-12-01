@@ -15,6 +15,8 @@ export const SITE_DESCRIPTION =
 export const SITE_SHORT_DESCRIPTION =
   "Instagram Story viewer for public content. No login required.";
 
+export const EXTERNAL_STORY_VIEWER_URL = "https://instaviewstories.com/";
+
 export const TWITTER_HANDLE = BRAND.twitterHandle;
 
 export const CONTACT_EMAIL = BRAND.email;

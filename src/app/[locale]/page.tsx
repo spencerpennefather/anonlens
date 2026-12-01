@@ -20,7 +20,7 @@ import { buildMetadata } from "@/lib/seo/metadata";
 import { getPathname } from "@/i18n/navigation";
 import { buildLanguageAlternates } from "@/i18n/alternates";
 import { getOgLocale } from "@/i18n/locales";
-import { SITE_NAME } from "@/lib/site";
+import { EXTERNAL_STORY_VIEWER_URL, SITE_NAME } from "@/lib/site";
 
 type Props = PageProps<"/[locale]">;
 
@@ -98,7 +98,7 @@ export default async function HomePage({ params }: Props) {
           aria-hidden="true"
           className="pointer-events-none absolute -top-32 -end-20 h-[400px] w-[400px] rounded-full opacity-15 blur-3xl brand-gradient"
         />
-        <div className="relative mx-auto grid min-h-[calc(100svh-5rem)] max-w-6xl items-center gap-4 px-4 py-4 sm:px-6 sm:py-6 lg:grid-cols-[1.1fr_0.9fr] lg:gap-8 lg:px-8 lg:py-8">
+        <div className="relative mx-auto grid min-h-[calc(100svh-5rem)] max-w-6xl items-center gap-4 px-4 py-2 sm:px-6 sm:py-6 lg:grid-cols-[1.1fr_0.9fr] lg:gap-8 lg:px-8 lg:py-8">
           <div className="mx-auto w-full max-w-xl text-center lg:mx-0 lg:text-start">
             <div className="inline-flex items-center gap-2 rounded-full border border-brand-orchid/20 bg-surface/90 px-3 py-1 text-[11px] font-semibold text-brand-orchid shadow-sm backdrop-blur">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
@@ -110,7 +110,16 @@ export default async function HomePage({ params }: Props) {
             </h1>
 
             <p className="mx-auto mt-2 max-w-xl text-sm leading-5 text-foreground/70 sm:text-base sm:leading-6 lg:mx-0">
-              {t("sub1")}
+              {t.rich("sub1", {
+                storyViewerLink: (chunks) => (
+                  <a
+                    href={EXTERNAL_STORY_VIEWER_URL}
+                    className="font-semibold text-brand-orchid underline decoration-brand-orchid/40 underline-offset-2 hover:text-brand-violet"
+                  >
+                    {chunks}
+                  </a>
+                ),
+              })}
             </p>
 
             <div className="mt-3 flex flex-wrap justify-center gap-x-3 gap-y-1 text-[10px] font-medium text-foreground/60 lg:justify-start">

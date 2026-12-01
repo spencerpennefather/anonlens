@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { getPathname } from "@/i18n/navigation";
 import { validateUsername } from "@/lib/story/validation";
+import { EXTERNAL_STORY_VIEWER_URL } from "@/lib/site";
 
 /** Dispatched by anything outside this component (e.g. the featured-accounts carousel or CTA) that wants to trigger a search. */
 export const SEARCH_USERNAME_EVENT = "iv:search-username";
@@ -67,18 +68,7 @@ export function StoryTool() {
     return () => window.removeEventListener(SEARCH_USERNAME_EVENT, onExternalSearch);
   }, [locale]);
 
-  const popularExamples = ["cristiano", "leomessi", "selenagomez", "kyliejenner"];
-
-  function handleQuickSelect(username: string) {
-    setInput(username);
-    setFormError(null);
-    setRedirectUsername(username);
-    setStatus("loading");
-    const profileUrl = getPathname({ href: `/profile/${encodeURIComponent(username)}/`, locale });
-    setTimeout(() => {
-      window.location.assign(profileUrl);
-    }, 450);
-  }
+  const demoProfiles = ["cristiano", "leomessi", "selenagomez", "kyliejenner"];
 
   return (
     <div className="w-full">
@@ -168,15 +158,15 @@ export function StoryTool() {
       {/* Popular Try Quick Chips */}
       <div className="mt-3 flex flex-wrap items-center justify-center lg:justify-start gap-1.5 text-xs">
         <span className="text-foreground/50 font-medium">Try:</span>
-        {popularExamples.map((name) => (
-          <button
+        {demoProfiles.map((name) => (
+          <a
             key={name}
-            type="button"
-            onClick={() => handleQuickSelect(name)}
-            className="rounded-full bg-surface border border-border/80 px-2.5 py-0.5 text-[11px] font-semibold text-foreground/70 transition-all hover:border-brand-orchid/40 hover:bg-brand-orchid/5 hover:text-brand-orchid active:scale-95 cursor-pointer shadow-2xs"
+            href={EXTERNAL_STORY_VIEWER_URL}
+            aria-label={`Open demo profile @${name}`}
+            className="rounded-full bg-surface border border-border/80 px-2.5 py-0.5 text-[11px] font-semibold text-foreground/70 transition-all hover:-translate-y-0.5 hover:border-brand-orchid/40 hover:bg-brand-orchid/5 hover:text-brand-orchid active:scale-95 cursor-pointer shadow-2xs"
           >
             @{name}
-          </button>
+          </a>
         ))}
       </div>
 
