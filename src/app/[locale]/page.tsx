@@ -30,6 +30,22 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return buildMetadata({
     title: t("metaTitle", { siteName: SITE_NAME }),
     description: t("metaDescription"),
+    ...(locale === "en"
+      ? {
+          keywords: [
+            "Instagram Story Viewer",
+            "Free Instagram Story Viewer",
+            "Instagram Profile Viewer",
+            "Instagram Highlights Viewer",
+            "Instagram Story Downloader",
+            "Instagram Highlights Downloader",
+            "Instagram Reels Downloader",
+            "Instagram Video Downloader",
+            "Instagram Photo Downloader",
+            "Instagram Profile Photo Downloader",
+          ],
+        }
+      : {}),
     path: "/",
     localizedPath: getPathname({ href: "/", locale }),
     languageAlternates: buildLanguageAlternates("/"),
@@ -76,75 +92,91 @@ export default async function HomePage({ params }: Props) {
         ]}
       />
 
-      {/* ── 1. Hero (H1, search form, and public story preview) ── */}
-      <section id="search" className="relative pt-6 pb-12 sm:pt-10 sm:pb-16 overflow-hidden">
-        {/* Ambient background glows */}
+      {/* ── 1. Hero ── */}
+      <section className="relative isolate overflow-hidden border-b border-border/70 bg-surface-muted/35">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-24 left-1/2 h-[340px] w-[640px] -translate-x-1/2 rounded-full opacity-20 blur-3xl brand-gradient -z-10 sm:-top-36 sm:h-[480px] sm:w-[920px]"
+          className="pointer-events-none absolute -top-40 -end-24 h-[520px] w-[520px] rounded-full opacity-15 blur-3xl brand-gradient"
         />
-
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="flex flex-col lg:flex-row items-center gap-10 lg:gap-14">
-            {/* Left Column: Heading, Badges, Search Form */}
-            <div className="w-full text-center lg:text-start flex-1">
-              <div className="inline-flex items-center gap-2 rounded-full bg-surface border border-border/80 px-3.5 py-1 text-xs font-semibold text-brand-orchid shadow-xs">
-                <span className="flex h-2 w-2 rounded-full bg-brand-orchid animate-ping" />
-                <span>{t("heroEyebrow")}</span>
-              </div>
-
-              <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-foreground sm:text-5xl lg:text-6xl text-balance">
-                {t("h1")}
-              </h1>
-
-              <p className="mt-4 text-base sm:text-lg text-foreground/75 max-w-xl mx-auto lg:ms-0 lg:me-auto">
-                {t.rich("sub1", {
-                  link: (chunks) => (
-                    <a
-                      href="#features"
-                      className="font-semibold text-brand-orchid hover:underline underline-offset-4 transition-colors"
-                    >
-                      {chunks}
-                    </a>
-                  ),
-                })}
-              </p>
-
-              {/* Feature Badges */}
-              <div className="mt-4 flex flex-wrap justify-center lg:justify-start gap-2">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-3 py-1 text-xs font-medium text-foreground/75">
-                  <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="text-emerald-500">
-                    <path d="M20 6 9 17l-5-5" />
-                  </svg>
-                  {t("badgeFree")}
-                </span>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-3 py-1 text-xs font-medium text-foreground/75">
-                  <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="text-emerald-500">
-                    <path d="M20 6 9 17l-5-5" />
-                  </svg>
-                  {t("badgeNoRegistration")}
-                </span>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-3 py-1 text-xs font-medium text-foreground/75">
-                  <svg aria-hidden="true" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="text-brand-orchid">
-                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                  </svg>
-                  {t("badgePublicOnly")}
-                </span>
-              </div>
-
-              {/* Main Search Input & CTA Form */}
-              <div className="mt-8 max-w-xl mx-auto lg:ms-0 lg:me-auto">
-                <StoryTool />
-              </div>
+        <div className="relative mx-auto grid min-h-[calc(100svh-4rem)] max-w-7xl items-center gap-8 px-4 py-10 sm:px-6 sm:py-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12 lg:px-8">
+          <div className="mx-auto max-w-2xl text-center lg:mx-0 lg:text-start">
+            <div className="inline-flex items-center gap-2 rounded-full border border-brand-orchid/20 bg-surface/90 px-3.5 py-1.5 text-xs font-semibold text-brand-orchid shadow-sm backdrop-blur">
+              <span className="h-2 w-2 rounded-full bg-emerald-500" />
+              {t("heroEyebrow")}
             </div>
 
-            {/* Right Column: Phone mockup with public story preview */}
-            <div className="w-full lg:w-auto shrink-0 flex justify-center">
-              <HeroPhoneMockup />
+            <h1 className="mt-6 text-4xl font-extrabold leading-[1.08] tracking-tight text-foreground text-balance sm:text-5xl lg:text-6xl xl:text-7xl">
+              {t("h1")}
+            </h1>
+
+            <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-foreground/70 sm:text-lg lg:mx-0">
+              {t.rich("sub1", {
+                link: (chunks) => (
+                  <a
+                    href="#features"
+                    className="font-semibold text-brand-orchid underline decoration-brand-orchid/30 underline-offset-4 transition-colors hover:decoration-brand-orchid"
+                  >
+                    {chunks}
+                  </a>
+                ),
+              })}
+            </p>
+
+            <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row lg:justify-start">
+              <a
+                href="#search"
+                className="brand-gradient inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl px-6 py-3 text-sm font-bold text-white shadow-lg shadow-brand-orchid/20 transition hover:-translate-y-0.5 hover:shadow-xl sm:w-auto"
+              >
+                {t("finalCtaButton")}
+                <svg aria-hidden="true" className="h-4 w-4 rtl:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m-7-7 7 7-7 7" />
+                </svg>
+              </a>
+              <a
+                href="#how-it-works"
+                className="inline-flex min-h-12 w-full items-center justify-center rounded-xl border border-border bg-surface/85 px-6 py-3 text-sm font-semibold text-foreground transition hover:border-brand-orchid/40 hover:bg-surface sm:w-auto"
+              >
+                {t("howItWorksTitle")}
+              </a>
+            </div>
+
+            <div className="mt-7 flex flex-wrap justify-center gap-x-5 gap-y-2 text-xs font-medium text-foreground/60 lg:justify-start">
+              <span className="inline-flex items-center gap-2">
+                <span className="text-emerald-600">✓</span>{t("badgeFree")}
+              </span>
+              <span className="inline-flex items-center gap-2">
+                <span className="text-emerald-600">✓</span>{t("badgeNoRegistration")}
+              </span>
+              <span className="inline-flex items-center gap-2">
+                <span className="text-emerald-600">✓</span>{t("badgePublicOnly")}
+              </span>
             </div>
           </div>
-        </div>
 
+          <div className="relative mx-auto flex w-full max-w-[500px] items-center justify-center py-4 lg:py-8">
+            <div aria-hidden="true" className="absolute inset-8 rounded-full bg-gradient-to-br from-brand-violet/15 via-brand-orchid/15 to-brand-ember/15 blur-3xl" />
+            <HeroPhoneMockup />
+          </div>
+        </div>
+      </section>
+
+      <section id="search" className="scroll-mt-20 border-b border-border/70 bg-background px-4 py-12 sm:px-6 sm:py-16">
+        <div className="mx-auto max-w-4xl">
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-orchid">
+              {t("toolSectionEyebrow")}
+            </p>
+            <h2 className="mt-3 text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl md:text-4xl">
+              {t("toolSectionTitle")}
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-foreground/65 sm:text-base">
+              {t("toolSectionText")}
+            </p>
+          </div>
+          <div className="mx-auto mt-8 max-w-3xl rounded-3xl border border-border/80 bg-surface p-4 shadow-xl shadow-brand-violet/5 sm:p-7">
+            <StoryTool />
+          </div>
+        </div>
       </section>
 
       {/* About and content guidance */}
