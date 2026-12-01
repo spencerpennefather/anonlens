@@ -110,16 +110,7 @@ export default async function HomePage({ params }: Props) {
             </h1>
 
             <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-foreground/70 sm:text-lg lg:mx-0">
-              {t.rich("sub1", {
-                link: (chunks) => (
-                  <a
-                    href="#features"
-                    className="font-semibold text-brand-orchid underline decoration-brand-orchid/30 underline-offset-4 transition-colors hover:decoration-brand-orchid"
-                  >
-                    {chunks}
-                  </a>
-                ),
-              })}
+              {t("sub1")}
             </p>
 
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row lg:justify-start">
