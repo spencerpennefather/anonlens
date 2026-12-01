@@ -93,45 +93,27 @@ export default async function HomePage({ params }: Props) {
       />
 
       {/* ── 1. Hero ── */}
-      <section className="relative isolate overflow-hidden border-b border-border/70 bg-surface-muted/35">
+      <section id="search" className="relative isolate scroll-mt-20 overflow-hidden border-b border-border/70 bg-surface-muted/35">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-40 -end-24 h-[520px] w-[520px] rounded-full opacity-15 blur-3xl brand-gradient"
+          className="pointer-events-none absolute -top-32 -end-20 h-[400px] w-[400px] rounded-full opacity-15 blur-3xl brand-gradient"
         />
-        <div className="relative mx-auto grid min-h-[calc(100svh-4rem)] max-w-6xl items-center gap-6 px-4 py-10 sm:px-6 sm:py-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10 lg:px-8">
-          <div className="mx-auto max-w-xl text-center lg:mx-0 lg:text-start">
-            <div className="inline-flex items-center gap-2 rounded-full border border-brand-orchid/20 bg-surface/90 px-3.5 py-1.5 text-xs font-semibold text-brand-orchid shadow-sm backdrop-blur">
-              <span className="h-2 w-2 rounded-full bg-emerald-500" />
+        <div className="relative mx-auto grid min-h-[calc(100svh-5rem)] max-w-6xl items-center gap-4 px-4 py-4 sm:px-6 sm:py-6 lg:grid-cols-[1.1fr_0.9fr] lg:gap-8 lg:px-8 lg:py-8">
+          <div className="mx-auto w-full max-w-xl text-center lg:mx-0 lg:text-start">
+            <div className="inline-flex items-center gap-2 rounded-full border border-brand-orchid/20 bg-surface/90 px-3 py-1 text-[11px] font-semibold text-brand-orchid shadow-sm backdrop-blur">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
               {t("heroEyebrow")}
             </div>
 
-            <h1 className="mt-6 text-4xl font-extrabold leading-[1.08] tracking-tight text-foreground text-balance sm:text-5xl lg:text-[3.4rem] xl:text-6xl">
+            <h1 className="mt-3 text-3xl font-extrabold leading-[1.06] tracking-tight text-foreground text-balance sm:text-4xl lg:text-5xl">
               {t("h1")}
             </h1>
 
-            <p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-foreground/70 sm:text-lg lg:mx-0">
+            <p className="mx-auto mt-2 max-w-xl text-sm leading-5 text-foreground/70 sm:text-base sm:leading-6 lg:mx-0">
               {t("sub1")}
             </p>
 
-            <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row lg:justify-start">
-              <a
-                href="#search"
-                className="brand-gradient inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl px-6 py-3 text-sm font-bold text-white shadow-lg shadow-brand-orchid/20 transition hover:-translate-y-0.5 hover:shadow-xl sm:w-auto"
-              >
-                {t("finalCtaButton")}
-                <svg aria-hidden="true" className="h-4 w-4 rtl:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m-7-7 7 7-7 7" />
-                </svg>
-              </a>
-              <a
-                href="#how-it-works"
-                className="inline-flex min-h-12 w-full items-center justify-center rounded-xl border border-border bg-surface/85 px-6 py-3 text-sm font-semibold text-foreground transition hover:border-brand-orchid/40 hover:bg-surface sm:w-auto"
-              >
-                {t("howItWorksTitle")}
-              </a>
-            </div>
-
-            <div className="mt-7 flex flex-wrap justify-center gap-x-5 gap-y-2 text-xs font-medium text-foreground/60 lg:justify-start">
+            <div className="mt-3 flex flex-wrap justify-center gap-x-3 gap-y-1 text-[10px] font-medium text-foreground/60 lg:justify-start">
               <span className="inline-flex items-center gap-2">
                 <span className="text-emerald-600">✓</span>{t("badgeFree")}
               </span>
@@ -142,30 +124,38 @@ export default async function HomePage({ params }: Props) {
                 <span className="text-emerald-600">✓</span>{t("badgePublicOnly")}
               </span>
             </div>
+
+            <div className="mt-4 rounded-2xl border border-border/80 bg-surface/90 p-3 shadow-lg shadow-brand-violet/5 sm:p-4">
+              <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-brand-orchid">
+                {t("toolSectionEyebrow")}
+              </p>
+              <h2 className="mt-1 text-lg font-extrabold tracking-tight text-foreground sm:text-xl">
+                {t("toolSectionTitle")}
+              </h2>
+              <p className="mt-1 text-xs leading-4 text-foreground/60">
+                {t("toolSectionText")}
+              </p>
+              <div className="mt-3">
+                <StoryTool />
+              </div>
+            </div>
+
+            <a
+              href="#how-it-works"
+              className="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-brand-orchid transition-colors hover:text-brand-violet"
+            >
+              {t("howItWorksTitle")}
+              <svg aria-hidden="true" className="h-3.5 w-3.5 rtl:rotate-180" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M5 12h14m-7-7 7 7-7 7" />
+              </svg>
+            </a>
           </div>
 
-          <div className="relative mx-auto flex w-full max-w-[470px] items-center justify-center py-4 lg:py-8">
-            <div aria-hidden="true" className="absolute inset-8 rounded-full bg-gradient-to-br from-brand-violet/15 via-brand-orchid/15 to-brand-ember/15 blur-3xl" />
-            <HeroIllustration />
-          </div>
-        </div>
-      </section>
-
-      <section id="search" className="scroll-mt-20 border-b border-border/70 bg-background px-4 py-12 sm:px-6 sm:py-16">
-        <div className="mx-auto max-w-4xl">
-          <div className="mx-auto max-w-2xl text-center">
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-brand-orchid">
-              {t("toolSectionEyebrow")}
-            </p>
-            <h2 className="mt-3 text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl md:text-4xl">
-              {t("toolSectionTitle")}
-            </h2>
-            <p className="mt-3 text-sm leading-relaxed text-foreground/65 sm:text-base">
-              {t("toolSectionText")}
-            </p>
-          </div>
-          <div className="mx-auto mt-8 max-w-3xl rounded-3xl border border-border/80 bg-surface p-4 shadow-xl shadow-brand-violet/5 sm:p-7">
-            <StoryTool />
+          <div className="hidden items-center justify-center lg:flex">
+            <div className="relative mx-auto flex w-full max-w-[360px] items-center justify-center">
+              <div aria-hidden="true" className="absolute inset-8 rounded-full bg-gradient-to-br from-brand-violet/15 via-brand-orchid/15 to-brand-ember/15 blur-3xl" />
+              <HeroIllustration />
+            </div>
           </div>
         </div>
       </section>
